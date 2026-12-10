@@ -1,7 +1,29 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:tessera/pages/onboarding_1_page.dart';
 
-class SplashPage extends StatelessWidget {
+class SplashPage extends StatefulWidget {
   const new({super.key});
+
+  @override
+  State<SplashPage> createState() => _SplashPageState();
+}
+
+class _SplashPageState extends State<SplashPage> {
+  @override
+  void initState() {
+    super.initState();
+
+    Future.delayed(const Duration(seconds: 2), () {
+      if (!mounted) return;
+
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(
+          builder: (context) => const Onboarding1Page(),
+        ),
+      );
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -19,7 +41,7 @@ class SplashPage extends StatelessWidget {
               ),
             ),
             const SizedBox(
-              width: 16,
+              height: 16,
             ),
             const Text(
               "ACCESS THE EXTRAORDINARY",
