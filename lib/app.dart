@@ -1,10 +1,14 @@
 import 'package:flutter/widgets.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:tessera/pages/splash_page.dart';
 
 class MyApp extends StatelessWidget {
   const new({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return const Placeholder();
+    return MaterialApp(
+      home: SplashPage(),
+    );
   }
 }
