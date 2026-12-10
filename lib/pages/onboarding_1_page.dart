@@ -1,198 +1,197 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:tessera/pages/onboarding_2_page.dart';
 
-class OnboardingPage extends StatelessWidget {
-  const OnboardingPage({super.key});
+class Onboarding1Page extends StatelessWidget {
+  const Onboarding1Page({super.key});
 
   @override
   Widget build(BuildContext context) {
+    const ink = Colors.black;
+    const paper = Colors.white;
+
     return Scaffold(
-      backgroundColor: const Color(0xFFF7F7F5),
+      backgroundColor: paper,
       body: SafeArea(
-        child: Column(
-          children: [
-            // TOP IMAGE SECTION
-            Expanded(
-              flex: 6,
-              child: Stack(
-                fit: StackFit.expand,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(24, 18, 24, 14),
+          child: Column(
+            children: [
+              Row(
                 children: [
-                  // Image placeholder
-                  Image.asset(
-                    "assets/images/onboarding_01.png",
-                    fit: BoxFit.cover,
-                  ),
-
-                  // Image overlay
                   Container(
+                    width: 174,
+                    height: 55,
+                    padding: const EdgeInsets.all(4),
                     decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        begin: Alignment.topCenter,
-                        end: Alignment.bottomCenter,
-                        colors: [
-                          Colors.black.withValues(alpha: 0.2),
-                          Colors.transparent,
-                          Colors.black.withValues(alpha: 0.6),
-                        ],
-                      ),
+                      // color: ink,
+                      borderRadius: BorderRadius.circular(4),
                     ),
-                  ),
-
-                  // Header
-                  Positioned(
-                    top: 0,
-                    left: 0,
                     child: Image.asset(
-                      "assets/images/tessera_logo.png",
-                      width: 132,
-                      height: 42,
+                      'assets/images/tessera_logo_white.png',
                       fit: BoxFit.contain,
                     ),
                   ),
-
-                  // Image caption
-                  Positioned(
-                    left: 20,
-                    bottom: 18,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        const Text(
-                          "01 / DISCOVER THE EXCEPTIONAL",
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontSize: 9,
-                            letterSpacing: 2,
-                          ),
-                        ),
-                        const SizedBox(height: 10),
-                        Container(
-                          width: 35,
-                          height: 2,
-                          color: Colors.white,
-                        ),
-                      ],
+                  const Spacer(),
+                  const Text(
+                    '01 / 03',
+                    style: TextStyle(
+                      color: ink,
+                      fontSize: 9,
+                      letterSpacing: .8,
                     ),
                   ),
                 ],
               ),
-            ),
-
-            // BOTTOM CONTENT SECTION
-            Expanded(
-              flex: 5,
-              child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 20,
-                  vertical: 24,
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Text(
-                      "A WORLD WORTH DISCOVERING",
-                      style: TextStyle(
-                        color: Colors.black54,
-                        fontSize: 9,
-                        letterSpacing: 2,
-                        fontWeight: FontWeight.w400,
-                      ),
-                    ),
-
-                    const SizedBox(height: 14),
-
-                    // Heading
-                    RichText(
-                      text: const TextSpan(
-                        style: TextStyle(
-                          color: Colors.black,
-                          fontSize: 25,
-                          height: 1.15,
-                          fontWeight: FontWeight.w400,
+              Expanded(
+                child: Center(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 4),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Container(
+                          width: 34,
+                          height: 1,
+                          color: ink,
                         ),
-                        children: [
-                          TextSpan(text: "Discover the\n"),
-                          TextSpan(
-                            text: "extraordinary.",
-                            style: TextStyle(
-                              fontWeight: FontWeight.bold,
-                              fontStyle: FontStyle.italic,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-
-                    const SizedBox(height: 12),
-
-                    // Description
-                    const Text(
-                      "From iconic stages to intimate evenings, "
-                      "find experiences worth being there for.",
-                      style: TextStyle(
-                        color: Colors.black54,
-                        fontSize: 12,
-                        height: 1.5,
-                      ),
-                    ),
-
-                    const Spacer(),
-
-                    // Continue button
-                    SizedBox(
-                      width: double.infinity,
-                      height: 48,
-                      child: ElevatedButton(
-                        onPressed: () {},
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: Colors.black,
-                          foregroundColor: Colors.white,
-                          elevation: 0,
-                          shape: const RoundedRectangleBorder(
-                            borderRadius: BorderRadius.zero,
-                          ),
-                        ),
-                        child: const Text(
-                          "CONTINUE",
+                        const SizedBox(height: 22),
+                        const Text(
+                          'LIVE MUSIC, YOUR WAY',
+                          textAlign: TextAlign.center,
                           style: TextStyle(
-                            fontSize: 10,
-                            letterSpacing: 2,
-                            fontWeight: FontWeight.w500,
+                            color: ink,
+                            fontSize: 8,
+                            letterSpacing: 1.5,
+                            fontWeight: FontWeight.w600,
                           ),
                         ),
-                      ),
-                    ),
-
-                    const SizedBox(height: 8),
-
-                    // Sign in
-                    Center(
-                      child: TextButton(
-                        onPressed: () {},
-                        child: RichText(
-                          text: const TextSpan(
+                        const SizedBox(height: 16),
+                        const Text.rich(
+                          TextSpan(
                             style: TextStyle(
-                              color: Colors.black54,
-                              fontSize: 11,
+                              color: ink,
+                              fontSize: 34,
+                              height: 1.08,
+                              letterSpacing: -1.1,
+                              fontWeight: FontWeight.w400,
                             ),
                             children: [
-                              TextSpan(text: "Already a member? "),
+                              TextSpan(text: 'Find concerts\n'),
                               TextSpan(
-                                text: "Sign in",
+                                text: 'near you.',
                                 style: TextStyle(
-                                  color: Colors.black,
-                                  fontWeight: FontWeight.w600,
+                                  color: ink,
+                                  fontWeight: FontWeight.w700,
                                 ),
                               ),
                             ],
                           ),
+                          textAlign: TextAlign.center,
                         ),
-                      ),
+                        const SizedBox(height: 16),
+                        const Text(
+                          'Browse concerts by city, see who’s playing, and compare ticket prices.',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            color: ink,
+                            fontSize: 13,
+                            height: 1.55,
+                          ),
+                        ),
+                      ],
                     ),
-                  ],
+                  ),
                 ),
               ),
-            ),
-          ],
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Container(
+                    width: 20,
+                    height: 3,
+                    decoration: BoxDecoration(
+                      color: ink,
+                      borderRadius: BorderRadius.circular(4),
+                    ),
+                  ),
+                  const SizedBox(width: 5),
+                  Container(
+                    width: 5,
+                    height: 3,
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(4),
+                      border: Border.all(color: ink, width: .7),
+                    ),
+                  ),
+                  const SizedBox(width: 5),
+                  Container(
+                    width: 5,
+                    height: 3,
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(4),
+                      border: Border.all(color: ink, width: .7),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 18),
+              SizedBox(
+                width: double.infinity,
+                height: 50,
+                child: ElevatedButton(
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: ((context) => Onboarding2Page()),
+                      ),
+                    );
+                  },
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.black,
+                    foregroundColor: Colors.white,
+                    elevation: 0,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(7),
+                    ),
+                  ),
+                  child: const Text(
+                    'CONTINUE',
+                    style: TextStyle(
+                      fontSize: 10,
+                      letterSpacing: 1.5,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 8),
+              TextButton(
+                onPressed: () {},
+                style: TextButton.styleFrom(
+                  foregroundColor: ink,
+                  minimumSize: const Size(0, 34),
+                ),
+                child: const Text.rich(
+                  TextSpan(
+                    style: TextStyle(fontSize: 10),
+                    children: [
+                      TextSpan(text: 'Already have an account? '),
+                      TextSpan(
+                        text: 'Sign in',
+                        style: TextStyle(
+                          color: ink,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
