@@ -99,7 +99,9 @@ class _SignupPageState extends State<SignupPage> {
                           const SizedBox(height: 14),
                           AuthPrimaryButton(
                             label: 'Create account',
-                            onPressed: () {},
+                            onPressed: () {
+                              Navigator.pushNamed(context, '/dashboard');
+                            },
                           ),
                           const SizedBox(height: 16),
                           AuthSocialButtons(

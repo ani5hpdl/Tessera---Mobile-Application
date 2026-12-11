@@ -58,7 +58,9 @@ class LoginPage extends StatelessWidget {
                           const SizedBox(height: 16),
                           AuthPrimaryButton(
                             label: 'Sign in',
-                            onPressed: () {},
+                            onPressed: () {
+                              Navigator.pushNamed(context, '/dashboard');
+                            },
                           ),
                           const SizedBox(height: 16),
                           AuthSocialButtons(
