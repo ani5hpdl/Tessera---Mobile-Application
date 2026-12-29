@@ -35,7 +35,7 @@ class _SplashPageState extends State<SplashPage> {
             const Spacer(),
             Center(
               child: Image.asset(
-                "assets/images/tessera_logo.png",
+                "assets/images/logos/tessera_logo.png",
                 width: 300,
                 fit: BoxFit.contain,
               ),
