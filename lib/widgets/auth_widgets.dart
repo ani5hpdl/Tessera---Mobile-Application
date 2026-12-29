@@ -11,7 +11,7 @@ class AuthLogo extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Image.asset(
-      'assets/images/tessera_logo_white.png',
+      'assets/images/logos/tessera_logo_white.png',
       width: 180,
       height: 56,
       fit: BoxFit.contain,
@@ -272,6 +272,257 @@ class AuthAccountLink extends StatelessWidget {
           ],
         ),
         textAlign: TextAlign.center,
+      ),
+    );
+  }
+}
+
+class AuthHero extends StatelessWidget {
+  const AuthHero({
+    super.key,
+    required this.title,
+    required this.highlight,
+  });
+
+  final String title;
+  final String highlight;
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: double.infinity,
+      height: (MediaQuery.sizeOf(context).height * 0.34).clamp(240.0, 330.0),
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          Image.asset('assets/images/auth/logintop.png', fit: BoxFit.cover),
+          const DecoratedBox(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [Color(0x55000000), Color(0xD9000000)],
+              ),
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Image.asset(
+                      'assets/icons/tessera_icon.png',
+                      width: 24,
+                      height: 24,
+                    ),
+                    const SizedBox(width: 10),
+                    const Text(
+                      'tessera',
+                      style: TextStyle(color: Colors.white, fontSize: 19),
+                    ),
+                  ],
+                ),
+                const Spacer(),
+                Text.rich(
+                  TextSpan(
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 32,
+                      height: 1.1,
+                      letterSpacing: -0.5,
+                    ),
+                    children: [
+                      TextSpan(text: '$title\n'),
+                      TextSpan(
+                        text: highlight,
+                        style: const TextStyle(fontStyle: FontStyle.italic),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class AuthLabel extends StatelessWidget {
+  const AuthLabel(this.text, {super.key});
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    return Text(
+      text,
+      style: const TextStyle(
+        color: Color(0xFF111111),
+        fontSize: 12,
+        fontWeight: FontWeight.w600,
+      ),
+    );
+  }
+}
+
+class AuthUnderlineField extends StatefulWidget {
+  const AuthUnderlineField({
+    super.key,
+    required this.hint,
+    this.obscure = false,
+    this.keyboardType,
+    this.textInputAction,
+  });
+
+  final String hint;
+  final bool obscure;
+  final TextInputType? keyboardType;
+  final TextInputAction? textInputAction;
+
+  @override
+  State<AuthUnderlineField> createState() => _AuthUnderlineFieldState();
+}
+
+class _AuthUnderlineFieldState extends State<AuthUnderlineField> {
+  late bool _obscure;
+
+  @override
+  void initState() {
+    super.initState();
+    _obscure = widget.obscure;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return TextField(
+      obscureText: _obscure,
+      keyboardType: widget.keyboardType,
+      textInputAction: widget.textInputAction,
+      style: const TextStyle(color: Color(0xFF111111), fontSize: 14),
+      decoration: InputDecoration(
+        hintText: widget.hint,
+        hintStyle: const TextStyle(color: Color(0xFF999999), fontSize: 13),
+        contentPadding: const EdgeInsets.symmetric(vertical: 10),
+        isDense: true,
+        enabledBorder: const UnderlineInputBorder(
+          borderSide: BorderSide(color: Color(0xFFD0D0CD)),
+        ),
+        focusedBorder: const UnderlineInputBorder(
+          borderSide: BorderSide(color: Color(0xFF111111)),
+        ),
+        suffixIcon: widget.obscure
+            ? IconButton(
+                onPressed: () {
+                  setState(() {
+                    _obscure = !_obscure;
+                  });
+                },
+                icon: Icon(
+                  _obscure ? Icons.visibility_off : Icons.visibility,
+                  color: const Color(0xFF777777),
+                  size: 20,
+                ),
+              )
+            : null,
+        suffixIconConstraints: const BoxConstraints(
+          minWidth: 36,
+          maxHeight: 36,
+        ),
+      ),
+    );
+  }
+}
+
+class AuthDarkButton extends StatelessWidget {
+  const AuthDarkButton({
+    super.key,
+    required this.label,
+    required this.onPressed,
+  });
+
+  final String label;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      height: 52,
+      child: ElevatedButton(
+        onPressed: onPressed,
+        style: ElevatedButton.styleFrom(
+          backgroundColor: const Color(0xFF080808),
+          foregroundColor: Colors.white,
+          shadowColor: Colors.transparent,
+          elevation: 0,
+          shape: const RoundedRectangleBorder(
+            borderRadius: BorderRadius.all(Radius.circular(2)),
+          ),
+        ),
+        child: Text(
+          label,
+          style: const TextStyle(
+            color: Colors.white,
+            fontSize: 12,
+            fontWeight: FontWeight.bold,
+            letterSpacing: 2,
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class AuthOutlineButton extends StatelessWidget {
+  const AuthOutlineButton({
+    super.key,
+    required this.icon,
+    required this.label,
+    required this.onPressed,
+  });
+
+  final String icon;
+  final String label;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      height: 48,
+      child: OutlinedButton(
+        onPressed: onPressed,
+        style: OutlinedButton.styleFrom(
+          backgroundColor: const Color(0xFFFAFAF8),
+          foregroundColor: const Color(0xFF111111),
+          side: const BorderSide(color: Color(0xFFD0D0CD)),
+          shadowColor: Colors.transparent,
+          elevation: 0,
+          shape: const RoundedRectangleBorder(
+            borderRadius: BorderRadius.all(Radius.circular(2)),
+          ),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Image.asset(icon, width: 18, height: 18),
+            const SizedBox(width: 8),
+            Flexible(
+              child: Text(
+                label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(
+                  fontSize: 11,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
