@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:tessera/pages/dashboard_page.dart';
 import 'package:tessera/pages/signup_page.dart';
 import 'package:tessera/utils/my_snackbar.dart';
 import 'package:tessera/widgets/auth_widgets.dart';
@@ -20,15 +21,39 @@ class LoginPage extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
+                    Row(
+                      children: [
+                        Container(
+                          width: 22,
+                          height: 1,
+                          color: Color(0xFF111111),
+                        ),
+                        SizedBox(width: 10),
+                        Text(
+                          'LOGIN',
+                          style: TextStyle(
+                            color: Color(0xFF77736C),
+                            fontFamily: 'Inter',
+                            fontSize: 10,
+                            fontWeight: FontWeight.w600,
+                            letterSpacing: 2.4,
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 10),
                     const Text(
-                      'Login',
+                      'Welcome\nback.',
                       style: TextStyle(
                         color: Color(0xFF111111),
-                        fontSize: 27,
-                        fontWeight: FontWeight.bold,
+                        fontFamily: 'PlayfairDisplay',
+                        fontStyle: FontStyle.italic,
+                        fontSize: 34,
+                        height: 1.08,
+                        letterSpacing: -0.6,
                       ),
                     ),
-                    const SizedBox(height: 24),
+                    const SizedBox(height: 26),
                     const AuthLabel('Email'),
                     const SizedBox(height: 4),
                     const AuthUnderlineField(
@@ -60,7 +85,9 @@ class LoginPage extends StatelessWidget {
                           'Forgot password?',
                           style: TextStyle(
                             color: Color(0xFF777777),
-                            fontSize: 11,
+                            fontFamily: 'Inter',
+                            fontSize: 11.5,
+                            fontWeight: FontWeight.w500,
                           ),
                         ),
                       ),
@@ -68,27 +95,31 @@ class LoginPage extends StatelessWidget {
                     const SizedBox(height: 12),
                     AuthDarkButton(
                       label: 'LOGIN',
-                      onPressed: () => showMySnackBar(
-                        context: context,
-                        message: 'Login coming soon',
+                      onPressed: () => Navigator.pushReplacement(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => const DashboardPage(),
+                        ),
                       ),
                     ),
                     const SizedBox(height: 20),
                     const Row(
                       children: [
-                        Expanded(child: Divider(color: Color(0xFFD0D0CD))),
+                        Expanded(child: Divider(color: Color(0xFFD8D6D0))),
                         Padding(
                           padding: EdgeInsets.symmetric(horizontal: 12),
                           child: Text(
                             'OR',
                             style: TextStyle(
                               color: Color(0xFF858585),
+                              fontFamily: 'Inter',
                               fontSize: 10,
-                              letterSpacing: 1.5,
+                              fontWeight: FontWeight.w500,
+                              letterSpacing: 1.8,
                             ),
                           ),
                         ),
-                        Expanded(child: Divider(color: Color(0xFFD0D0CD))),
+                        Expanded(child: Divider(color: Color(0xFFD8D6D0))),
                       ],
                     ),
                     const SizedBox(height: 16),
@@ -124,6 +155,7 @@ class LoginPage extends StatelessWidget {
                           "Don't have an account?",
                           style: TextStyle(
                             color: Color(0xFF777777),
+                            fontFamily: 'Inter',
                             fontSize: 12,
                           ),
                         ),
@@ -143,6 +175,7 @@ class LoginPage extends StatelessWidget {
                             'Create an account',
                             style: TextStyle(
                               color: Color(0xFF111111),
+                              fontFamily: 'Inter',
                               fontSize: 12.5,
                               fontWeight: FontWeight.w600,
                               decoration: TextDecoration.underline,
