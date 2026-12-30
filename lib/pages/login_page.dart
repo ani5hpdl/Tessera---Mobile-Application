@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:tessera/pages/bottom_page/dashboard2_page.dart';
-import 'package:tessera/pages/dashboard_page.dart';
 import 'package:tessera/pages/signup_page.dart';
 import 'package:tessera/utils/my_snackbar.dart';
 import 'package:tessera/widgets/auth_widgets.dart';
@@ -159,12 +158,13 @@ class LoginPage extends StatelessWidget {
                             fontFamily: 'Inter',
                             fontSize: 12,
                           ),
-                          const SizedBox(height: 16),
-                          AuthPrimaryButton(
-                            label: 'Sign in',
-                            onPressed: () {
-                              Navigator.pushNamed(context, '/dashboard');
-                            },
+                        ),
+                        TextButton(
+                          onPressed: () => Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) => const SignupPage(),
+                            ),
                           ),
                           style: TextButton.styleFrom(
                             padding: EdgeInsets.zero,
