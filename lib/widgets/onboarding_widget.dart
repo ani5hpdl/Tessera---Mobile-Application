@@ -37,7 +37,7 @@ class OnboardingWidget extends StatelessWidget {
                     width: 174,
                     height: 55,
                     child: Image.asset(
-                      'assets/images/tessera_logo_white.png',
+                      'assets/images/logos/tessera_logo_white.png',
                       fit: BoxFit.contain,
                     ),
                   ),
