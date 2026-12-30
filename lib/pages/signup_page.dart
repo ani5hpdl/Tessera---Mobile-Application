@@ -126,13 +126,12 @@ class SignupPage extends StatelessWidget {
                             fontFamily: 'Inter',
                             fontSize: 12,
                           ),
-                        ),
-                        TextButton(
-                          onPressed: () => Navigator.pop(context),
-                          style: TextButton.styleFrom(
-                            padding: EdgeInsets.zero,
-                            minimumSize: const Size(0, 24),
-                            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                          const SizedBox(height: 14),
+                          AuthPrimaryButton(
+                            label: 'Create account',
+                            onPressed: () {
+                              Navigator.pushNamed(context, '/dashboard');
+                            },
                           ),
                           child: const Text(
                             'Sign in',

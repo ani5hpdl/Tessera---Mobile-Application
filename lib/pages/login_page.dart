@@ -159,13 +159,12 @@ class LoginPage extends StatelessWidget {
                             fontFamily: 'Inter',
                             fontSize: 12,
                           ),
-                        ),
-                        TextButton(
-                          onPressed: () => Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (_) => const SignupPage(),
-                            ),
+                          const SizedBox(height: 16),
+                          AuthPrimaryButton(
+                            label: 'Sign in',
+                            onPressed: () {
+                              Navigator.pushNamed(context, '/dashboard');
+                            },
                           ),
                           style: TextButton.styleFrom(
                             padding: EdgeInsets.zero,
