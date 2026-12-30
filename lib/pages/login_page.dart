@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:tessera/pages/bottom_page/dashboard2_page.dart';
 import 'package:tessera/pages/dashboard_page.dart';
 import 'package:tessera/pages/signup_page.dart';
 import 'package:tessera/utils/my_snackbar.dart';
@@ -98,7 +99,7 @@ class LoginPage extends StatelessWidget {
                       onPressed: () => Navigator.pushReplacement(
                         context,
                         MaterialPageRoute(
-                          builder: (_) => const DashboardPage(),
+                          builder: (_) => const Dashboard2Page(),
                         ),
                       ),
                     ),
