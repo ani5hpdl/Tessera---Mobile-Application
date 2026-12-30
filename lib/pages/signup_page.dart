@@ -1,128 +1,195 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:tessera/utils/my_snackbar.dart';
 import 'package:tessera/widgets/auth_widgets.dart';
 
-class SignupPage extends StatefulWidget {
+class SignupPage extends StatelessWidget {
   const SignupPage({super.key});
-
-  @override
-  State<SignupPage> createState() => _SignupPageState();
-}
-
-class _SignupPageState extends State<SignupPage> {
-  bool _agreedToTerms = false;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFFAF9F7),
+      backgroundColor: const Color(0xFFF5F5F3),
       body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(18, 14, 18, 8),
-          child: Column(
-            children: [
-              const AuthLogo(),
-              Expanded(
-                child: Center(
-                  child: SingleChildScrollView(
-                    child: Container(
-                      width: double.infinity,
-                      constraints: const BoxConstraints(maxWidth: 420),
-                      padding: const EdgeInsets.all(20),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
+        child: Column(
+          children: [
+            const AuthHero(
+              title: 'Your story',
+              highlight: 'starts here.',
+              eyebrow: 'JOIN THE EXPERIENCE',
+              description:
+                  'Create your account and discover experiences worth remembering.',
+              heightFactor: 0.30,
+            ),
+            Expanded(
+              child: SingleChildScrollView(
+                keyboardDismissBehavior:
+                    ScrollViewKeyboardDismissBehavior.onDrag,
+                padding: const EdgeInsets.fromLTRB(24, 20, 24, 12),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Row(
+                      children: [
+                        Container(
+                          width: 22,
+                          height: 1,
+                          color: const Color(0xFF111111),
+                        ),
+                        const SizedBox(width: 10),
+                        const Text(
+                          'CREATE ACCOUNT',
+                          style: TextStyle(
+                            color: Color(0xFF77736C),
+                            fontFamily: 'Inter',
+                            fontSize: 10,
+                            fontWeight: FontWeight.w600,
+                            letterSpacing: 2.0,
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 10),
+                    const Text.rich(
+                      TextSpan(
                         children: [
-                          const Text(
-                            'Create account',
-                            textAlign: TextAlign.center,
-                            style: TextStyle(
-                              color: Colors.black,
-                              fontFamily: 'serif',
-                              fontSize: 27,
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                          const Divider(
-                            color: Color(0xFFD3D3D3),
-                            height: 24,
-                          ),
-                          const AuthTextField(
-                            label: 'Full name',
-                            hint: 'Your name',
-                            prefixIcon: Icons.person_outline,
+                          TextSpan(text: 'Create your\n'),
+                          TextSpan(text: 'account.'),
+                        ],
+                      ),
+                      style: TextStyle(
+                        color: Color(0xFF111111),
+                        fontFamily: 'PlayfairDisplay',
+                        fontStyle: FontStyle.italic,
+                        fontSize: 34,
+                        height: 1.08,
+                        letterSpacing: -0.6,
+                      ),
+                    ),
+                    const SizedBox(height: 20),
+                    const Row(
+                      children: [
+                        Expanded(
+                          child: _SignupField(
+                            label: 'First name',
+                            hint: 'Your first name',
                             textCapitalization: TextCapitalization.words,
                             textInputAction: TextInputAction.next,
                           ),
-                          const SizedBox(height: 12),
-                          const AuthTextField(
-                            label: 'Email',
-                            hint: 'you@example.com',
-                            prefixIcon: Icons.mail_outline,
-                            keyboardType: TextInputType.emailAddress,
+                        ),
+                        SizedBox(width: 16),
+                        Expanded(
+                          child: _SignupField(
+                            label: 'Last name',
+                            hint: 'Your last name',
+                            textCapitalization: TextCapitalization.words,
                             textInputAction: TextInputAction.next,
                           ),
-                          const SizedBox(height: 12),
-                          const AuthTextField(
-                            label: 'Password',
-                            hint: 'Password',
-                            prefixIcon: Icons.lock_outline,
-                            obscureText: true,
-                            textInputAction: TextInputAction.done,
-                          ),
-                          const SizedBox(height: 12),
-                          Row(
-                            children: [
-                              Checkbox(
-                                value: _agreedToTerms,
-                                onChanged: (value) {
-                                  setState(() {
-                                    _agreedToTerms = value ?? false;
-                                  });
-                                },
-                                activeColor: Colors.black,
-                                side: const BorderSide(color: Colors.black),
-                                materialTapTargetSize:
-                                    MaterialTapTargetSize.shrinkWrap,
-                                visualDensity: VisualDensity.compact,
-                              ),
-                              const SizedBox(width: 6),
-                              const Expanded(
-                                child: Text(
-                                  'I agree to the Terms & Ticket Policy',
-                                  style: TextStyle(
-                                    color: Colors.black,
-                                    fontSize: 10,
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                          const SizedBox(height: 14),
-                          AuthPrimaryButton(
-                            label: 'Create account',
-                            onPressed: () {},
-                          ),
-                          const SizedBox(height: 16),
-                          AuthSocialButtons(
-                            onGooglePressed: () {},
-                            onApplePressed: () {},
-                          ),
-                        ],
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 12),
+                    const _SignupField(
+                      label: 'Email address',
+                      hint: 'Enter your email',
+                      keyboardType: TextInputType.emailAddress,
+                      textInputAction: TextInputAction.next,
+                    ),
+                    const SizedBox(height: 12),
+                    const _SignupField(
+                      label: 'Phone number',
+                      hint: 'Enter your phone number',
+                      keyboardType: TextInputType.phone,
+                      textInputAction: TextInputAction.next,
+                    ),
+                    const SizedBox(height: 12),
+                    const _SignupField(
+                      label: 'Password',
+                      hint: 'Create a password',
+                      obscure: true,
+                      textInputAction: TextInputAction.next,
+                    ),
+                    const SizedBox(height: 18),
+                    AuthDarkButton(
+                      label: 'CREATE ACCOUNT',
+                      onPressed: () => showMySnackBar(
+                        context: context,
+                        message: 'Sign up coming soon',
                       ),
                     ),
-                  ),
+                    const SizedBox(height: 18),
+                    Column(
+                      children: [
+                        const Text(
+                          'Already have an account?',
+                          style: TextStyle(
+                            color: Color(0xFF777777),
+                            fontFamily: 'Inter',
+                            fontSize: 12,
+                          ),
+                        ),
+                        TextButton(
+                          onPressed: () => Navigator.pop(context),
+                          style: TextButton.styleFrom(
+                            padding: EdgeInsets.zero,
+                            minimumSize: const Size(0, 24),
+                            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                          ),
+                          child: const Text(
+                            'Sign in',
+                            style: TextStyle(
+                              color: Color(0xFF111111),
+                              fontFamily: 'Inter',
+                              fontSize: 12.5,
+                              fontWeight: FontWeight.w600,
+                              decoration: TextDecoration.underline,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
                 ),
               ),
-              AuthAccountLink(
-                message: 'Already have an account? ',
-                actionLabel: 'Sign in',
-                onPressed: () {
-                  Navigator.pushNamed(context, '/login');
-                },
-              ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
+    );
+  }
+}
+
+class _SignupField extends StatelessWidget {
+  const _SignupField({
+    required this.label,
+    required this.hint,
+    this.keyboardType,
+    this.textInputAction,
+    this.textCapitalization = TextCapitalization.none,
+    this.obscure = false,
+  });
+
+  final String label;
+  final String hint;
+  final TextInputType? keyboardType;
+  final TextInputAction? textInputAction;
+  final TextCapitalization textCapitalization;
+  final bool obscure;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        AuthLabel(label),
+        const SizedBox(height: 4),
+        AuthUnderlineField(
+          hint: hint,
+          keyboardType: keyboardType,
+          textInputAction: textInputAction,
+          textCapitalization: textCapitalization,
+          obscure: obscure,
+        ),
+      ],
     );
   }
 }
